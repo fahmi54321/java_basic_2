@@ -34,7 +34,7 @@
     <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.MyApp.EditText2.Primary"
+        style="@style/Widget.MyApp.EditText.Primary"
         android:inputType="number"
         android:hint="Test"/>
 
@@ -52,7 +52,7 @@
     <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.MyApp.EditText2.Secondary"
+        style="@style/Widget.MyApp.EditText.Secondary"
         android:inputType="number"
         android:hint="Test"/>
 

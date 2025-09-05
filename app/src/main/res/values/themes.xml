@@ -1,15 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Java" parent="Theme.Material3.DayNight">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-
-        <!-- Warna utama -->
+        <!-- Warna Utama & Sekunder -->
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
         <item name="colorOnPrimary">@color/white</item>
 
-        <!-- Warna sekunder -->
         <item name="colorSecondary">@color/teal_200</item>
         <item name="colorSecondaryVariant">@color/teal_700</item>
         <item name="colorOnSecondary">@color/black</item>
@@ -17,76 +13,142 @@
         <!-- Background -->
         <item name="android:windowBackground">@color/white</item>
 
-        <!-- Status bar & Navigation bar -->
-        <item name="android:statusBarColor">@color/purple_700</item>
-        <item name="android:navigationBarColor">@color/black</item>
+        <!-- Status Bar & Navigation -->
+        <item name="android:statusBarColor" tools:targetApi="l">@color/purple_700</item>
+        <item name="android:navigationBarColor" tools:targetApi="l">@color/white</item>
 
         <!-- Text Appearance -->
         <item name="android:textColorPrimary">@color/black</item>
-        <item name="fontFamily">@font/poppins_bold</item>
         <item name="android:textColorSecondary">@color/dark_gray</item>
+        <item name="android:fontFamily">@font/poppins</item>
 
-        <!-- Style default untuk Button -->
-        <item name="materialButtonStyle">@style/Widget.MyApp.Button</item>
+        <!-- Default Button Styles -->
+        <item name="materialButtonStyle">@style/Widget.MyApp.Button.Primary</item>
+        <item name="buttonStyle">@style/Widget.MyApp.Button.Primary.AppCompat</item>
+
+        <!-- Default EditText Styles -->
+        <item name="textInputStyle">@style/Widget.MyApp.EditText.Primary</item>
+        <item name="editTextStyle">@style/Widget.MyApp.EditText.Primary.AppCompat</item>
+
+        <!-- Checkbox & Radio -->
+        <item name="checkboxStyle">@style/Widget.MyApp.CheckBox</item>
+        <item name="radioButtonStyle">@style/Widget.MyApp.RadioButton</item>
+
+        <!-- Spinner -->
+        <item name="spinnerStyle">@style/Widget.MyApp.Spinner</item>
+
+        <!-- ProgressBar -->
+        <item name="progressBarStyle">@style/Widget.MyApp.ProgressBar</item>
+
+        <!-- Date & Time Picker -->
+        <item name="android:datePickerStyle">@style/Widget.MyApp.DatePicker</item>
+        <item name="android:timePickerStyle">@style/Widget.MyApp.TimePicker</item>
     </style>
 
-    <!-- Custom button style -->
-    <style name="Widget.MyApp.Button" parent="Widget.MaterialComponents.Button">
-        <item name="android:backgroundTint">@color/purple_500</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="cornerRadius">16dp</item>
-        <item name="android:paddingStart">20dp</item>
-        <item name="android:paddingEnd">20dp</item>
+    <!-- =================== TEXT STYLE =================== -->
+    <style name="Text.MyApp.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontWeight">400</item>
     </style>
 
-    <!-- Variasi tombol outline -->
-    <style name="Widget.MyApp.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
-        <item name="strokeColor">@color/purple_500</item>
-        <item name="strokeWidth">2dp</item>
-        <item name="android:textColor">@color/purple_500</item>
-        <item name="cornerRadius">16dp</item>
+    <style name="Text.MyApp.Medium" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontWeight">500</item>
     </style>
 
-    <!-- Button Primary -->
+    <style name="Text.MyApp.Bold" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontWeight">700</item>
+    </style>
+
+    <!-- =================== BUTTON =================== -->
+
+    <!-- Material Button Primary -->
     <style name="Widget.MyApp.Button.Primary" parent="Widget.MaterialComponents.Button">
         <item name="android:backgroundTint">@color/purple_500</item>
         <item name="android:textColor">@color/white</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">12dp</item>
     </style>
 
-    <!-- Button Secondary -->
+    <!-- Material Button Secondary -->
     <style name="Widget.MyApp.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
         <item name="strokeColor">@color/teal_200</item>
         <item name="strokeWidth">2dp</item>
         <item name="android:textColor">@color/teal_200</item>
-        <item name="cornerRadius">16dp</item>
+        <item name="cornerRadius">12dp</item>
     </style>
 
-    <!-- =============== EDITTEXT (TextInputLayout) =============== -->
+    <!-- AppCompat Button Primary -->
+    <style name="Widget.MyApp.Button.Primary.AppCompat" parent="Widget.AppCompat.Button">
+        <item name="android:backgroundTint">@color/purple_500</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
 
-    <!-- EditText Primary -->
+    <!-- AppCompat Button Secondary -->
+    <style name="Widget.MyApp.Button.Secondary.AppCompat" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">@color/teal_200</item>
+    </style>
+
+    <!-- =================== EDITTEXT =================== -->
+
+    <!-- Material EditText Primary -->
     <style name="Widget.MyApp.EditText.Primary" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxStrokeColor">@color/purple_500</item>
         <item name="hintTextColor">@color/purple_500</item>
-        <item name="android:textColor">@color/black</item>
     </style>
 
-    <!-- EditText Secondary -->
+    <!-- Material EditText Secondary -->
     <style name="Widget.MyApp.EditText.Secondary" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxStrokeColor">@color/teal_200</item>
         <item name="hintTextColor">@color/teal_200</item>
-        <item name="android:textColor">@color/dark_gray</item>
     </style>
 
-    <style name="Widget.MyApp.EditText2.Secondary" parent="Widget.AppCompat.EditText">
-        <item name="android:backgroundTint">@color/teal_200</item>
-        <item name="android:textColor">@color/dark_gray</item>
-    </style>
-
-    <style name="Widget.MyApp.EditText2.Primary" parent="Widget.AppCompat.EditText">
+    <!-- AppCompat EditText Primary -->
+    <style name="Widget.MyApp.EditText.Primary.AppCompat" parent="Widget.AppCompat.EditText">
         <item name="android:backgroundTint">@color/purple_500</item>
         <item name="android:textColor">@color/black</item>
     </style>
 
-    <style name="Theme.Java" parent="Base.Theme.Java" />
+    <!-- AppCompat EditText Secondary -->
+    <style name="Widget.MyApp.EditText.Secondary.AppCompat" parent="Widget.AppCompat.EditText">
+        <item name="android:backgroundTint">@color/teal_200</item>
+        <item name="android:textColor">@color/dark_gray</item>
+    </style>
+
+    <!-- ================== CHECKBOX ================== -->
+    <style name="Widget.MyApp.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:buttonTint">@color/purple_500</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <!-- ================== RADIO BUTTON ================== -->
+    <style name="Widget.MyApp.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:buttonTint">@color/purple_500</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <!-- ================== SPINNER ================== -->
+    <style name="Widget.MyApp.Spinner" parent="Widget.AppCompat.Spinner.Underlined">
+        <item name="android:backgroundTint">@color/purple_500</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <!-- ================== PROGRESS BAR ================== -->
+    <style name="Widget.MyApp.ProgressBar" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:progressTint">@color/purple_500</item>
+        <item name="android:indeterminateTint">@color/purple_500</item>
+    </style>
+
+    <!-- ================== DATE PICKER ================== -->
+    <style name="Widget.MyApp.DatePicker" parent="android:Widget.Material.DatePicker">
+        <item name="android:headerBackground">@color/purple_500</item>
+        <item name="android:textColorPrimary">@color/black</item>
+    </style>
+
+    <!-- ================== TIME PICKER ================== -->
+    <style name="Widget.MyApp.TimePicker" parent="android:Widget.Material.TimePicker">
+        <item name="android:headerBackground">@color/purple_500</item>
+        <item name="android:textColorPrimary">@color/black</item>
+    </style>
+
 </resources>
