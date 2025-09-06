@@ -1,38 +1,36 @@
 package com.example.java;
 
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.widget.Toast;
+import android.widget.ListView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.java.adapter.MyCustomAdapter;
+
 public class MainActivity extends AppCompatActivity {
+
+    ListView listView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-    }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.my_menu,menu);
-        return super.onCreateOptionsMenu(menu);
-    }
+        listView = findViewById(R.id.listView);
 
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        String[] countries = {"USA", "Germany","Saudi Arabia","France"};
 
-        int itemId = item.getItemId();
+//        // Array Adapter
+//        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+//                android.R.layout.simple_list_item_1,
+//                countries
+//        );
 
-        if(itemId == R.id.action_search){
-            Toast.makeText(this, "Search", Toast.LENGTH_SHORT).show();
-        }else if(itemId == R.id.action_home){
-            Toast.makeText(this, "Home", Toast.LENGTH_SHORT).show();
-        }
+        // Base Adapter
+        MyCustomAdapter adapter = new MyCustomAdapter(this,countries);
 
-        return super.onOptionsItemSelected(item);
+        listView.setAdapter(adapter);
+
+
     }
 }

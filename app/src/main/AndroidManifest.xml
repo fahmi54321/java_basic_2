@@ -13,7 +13,7 @@
         android:theme="@style/Base.Theme.Java"
         tools:targetApi="31">
         <activity
-            android:name=".MainActivity"
+            android:name=".SportActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,6 +21,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".GroceryActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".VolumeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PlanetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
