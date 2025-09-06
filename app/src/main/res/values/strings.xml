@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">java</string>
     <string name="btn">Button</string>
+    <string name="start_service">Start Service</string>
+    <string name="stop_service">Stop Service</string>
+    <string name="the_service_apps">The Service apps</string>
 </resources>
