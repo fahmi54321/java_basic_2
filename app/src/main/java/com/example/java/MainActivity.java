@@ -1,58 +1,52 @@
 package com.example.java;
 
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.os.Build;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
-import com.example.java.service.MyCustomService;
+import com.example.java.fragment.FirstFragment;
+import com.example.java.fragment.SecondFragment;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView text;
-    Button btnStart, btnStop;
+    Button btn1, btn2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        text = findViewById(R.id.textView);
-        btnStart = findViewById(R.id.start_btn);
-        btnStop = findViewById(R.id.stop_btn);
+        btn1 = findViewById(R.id.freg1_btn);
+        btn2 = findViewById(R.id.freg2_btn);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
-                    != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this,
-                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1001);
-            }
-        }
-
-
-
-        btnStart.setOnClickListener(new View.OnClickListener() {
+        btn1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), MyCustomService.class);
-                startService(intent);
+                loadFragment(new FirstFragment());
             }
-
         });
 
-        btnStop.setOnClickListener(new View.OnClickListener() {
+        btn2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), MyCustomService.class);
-                stopService(intent);
+                loadFragment(new SecondFragment());
             }
         });
+
+    }
+
+    public void loadFragment(Fragment fragment){
+
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+        fragmentTransaction.replace(R.id.framelayout, fragment);
+        fragmentTransaction.commit();
     }
 }

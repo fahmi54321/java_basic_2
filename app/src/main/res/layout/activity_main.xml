@@ -12,17 +12,32 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/textView"
-        android:text="@string/the_service_apps"/>
+        android:text="@string/the_fragment_apps"/>
 
-    <Button
-        android:layout_width="wrap_content"
+   <LinearLayout
+       android:layout_width="match_parent"
+       android:orientation="horizontal"
+       android:weightSum="2"
+       android:layout_height="wrap_content">
+       <Button
+           android:layout_width="0dp"
+           android:layout_height="wrap_content"
+           android:layout_weight="1"
+           android:id="@+id/freg1_btn"
+           android:text="@string/freg1_btn"
+           android:layout_marginEnd="5dp"/>
+       <Button
+           android:layout_width="0dp"
+           android:layout_weight="1"
+           android:layout_height="wrap_content"
+           android:id="@+id/freg2_btn"
+           android:text="@string/freg2_btn"
+           android:layout_marginStart="5dp"/>
+   </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/start_btn"
-        android:text="@string/start_service"/>
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:id="@+id/stop_btn"
-        android:text="@string/stop_service"/>
+        android:id="@+id/framelayout"/>
 
 </LinearLayout>
