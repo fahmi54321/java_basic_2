@@ -6,11 +6,8 @@
 
     <data>
         <variable
-            name="person"
-            type="com.example.java.Person" />
-        <variable
-            name="clickHandler"
-            type="com.example.java.MyCLickHandler" />
+            name="myviewmodel"
+            type="com.example.java.MyViewModel" />
     </data>
 
 <LinearLayout
@@ -23,27 +20,15 @@
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@{person.name}"/>
+        android:layout_height="wrap_content"/>
 
     <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Tombol"
+        android:onClick="@{myviewmodel::increaseCounter}"
         style="@style/Widget.MyApp.Button.Primary"
-        android:onClick="@{clickHandler::onButtonClicked}"
         android:id="@+id/btn"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@{person.name}"
-        android:id="@+id/txtName"/>
-
-    <EditText
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@={person.name}"
-        android:id="@+id/editText"/>
 
 </LinearLayout>
 

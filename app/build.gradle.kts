@@ -46,4 +46,7 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
     implementation(libs.viewpager2)
+
+    // ViewModel
+    implementation(libs.lifecycle.viewmodel)
 }

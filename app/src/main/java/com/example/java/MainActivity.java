@@ -2,26 +2,38 @@ package com.example.java;
 
 
 import android.os.Bundle;
+import android.view.View;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.java.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding activityMainBinding;
-    private MyCLickHandler myCLickHandler;
+
+    MyViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Person p1 = new Person("Fahmi","fahmi@gmail.com");
         activityMainBinding = DataBindingUtil.setContentView(this,R.layout.activity_main);
-        activityMainBinding.setPerson(p1);
+        viewModel = new ViewModelProvider(this).get(MyViewModel.class);
 
-        myCLickHandler = new MyCLickHandler(this);
-        activityMainBinding.setClickHandler(myCLickHandler);
+        // link the Databinding with view model
+        activityMainBinding.setMyviewmodel(viewModel);
 
-        // Two-Way Binding
+        // observing the livedata
+        viewModel.getCounter().observe(this,
+                new Observer<Integer>() {
+                    @Override
+                    public void onChanged(Integer counter) {
+                        activityMainBinding.textView.setText(""+counter);
+                    }
+                });
+
     }
 }
