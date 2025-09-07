@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="person"
+            type="com.example.java.Person" />
+        <variable
+            name="clickHandler"
+            type="com.example.java.MyCLickHandler" />
+    </data>
+
+<LinearLayout
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,35 +21,30 @@
     tools:context=".MainActivity">
 
     <TextView
+        android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:id="@+id/textView"
-        android:text="@string/the_fragment_apps"/>
+        android:text="@{person.name}"/>
 
-   <LinearLayout
-       android:layout_width="match_parent"
-       android:orientation="horizontal"
-       android:weightSum="2"
-       android:layout_height="wrap_content">
-       <Button
-           android:layout_width="0dp"
-           android:layout_height="wrap_content"
-           android:layout_weight="1"
-           android:id="@+id/freg1_btn"
-           android:text="@string/freg1_btn"
-           android:layout_marginEnd="5dp"/>
-       <Button
-           android:layout_width="0dp"
-           android:layout_weight="1"
-           android:layout_height="wrap_content"
-           android:id="@+id/freg2_btn"
-           android:text="@string/freg2_btn"
-           android:layout_marginStart="5dp"/>
-   </LinearLayout>
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tombol"
+        style="@style/Widget.MyApp.Button.Primary"
+        android:onClick="@{clickHandler::onButtonClicked}"
+        android:id="@+id/btn"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@{person.name}"
+        android:id="@+id/txtName"/>
 
-    <FrameLayout
+    <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/framelayout"/>
+        android:text="@={person.name}"
+        android:id="@+id/editText"/>
 
 </LinearLayout>
+
+</layout>

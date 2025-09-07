@@ -2,51 +2,26 @@ package com.example.java;
 
 
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
-
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
+import androidx.databinding.DataBindingUtil;
 
-import com.example.java.fragment.FirstFragment;
-import com.example.java.fragment.SecondFragment;
+import com.example.java.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button btn1, btn2;
+    private ActivityMainBinding activityMainBinding;
+    private MyCLickHandler myCLickHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        Person p1 = new Person("Fahmi","fahmi@gmail.com");
+        activityMainBinding = DataBindingUtil.setContentView(this,R.layout.activity_main);
+        activityMainBinding.setPerson(p1);
 
-        btn1 = findViewById(R.id.freg1_btn);
-        btn2 = findViewById(R.id.freg2_btn);
+        myCLickHandler = new MyCLickHandler(this);
+        activityMainBinding.setClickHandler(myCLickHandler);
 
-        btn1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                loadFragment(new FirstFragment());
-            }
-        });
-
-        btn2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                loadFragment(new SecondFragment());
-            }
-        });
-
-    }
-
-    public void loadFragment(Fragment fragment){
-
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-
-        fragmentTransaction.replace(R.id.framelayout, fragment);
-        fragmentTransaction.commit();
+        // Two-Way Binding
     }
 }
