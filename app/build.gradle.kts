@@ -49,4 +49,8 @@ dependencies {
 
     // ViewModel
     implementation(libs.lifecycle.viewmodel)
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
+
+    implementation(libs.retrofit)
 }

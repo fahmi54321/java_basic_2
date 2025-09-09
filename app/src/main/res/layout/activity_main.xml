@@ -3,11 +3,11 @@
 <layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
+    
     <data>
         <variable
-            name="myviewmodel"
-            type="com.example.java.MyViewModel" />
+            name="clickHandler"
+            type="com.example.java.MainActivityClickHandlers" />
     </data>
 
 <LinearLayout
@@ -15,20 +15,29 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:padding="10dp"
+    android:weightSum="3"
     tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:id="@+id/recyclerview"
+        android:layout_height="0dp"
+        android:layout_weight="2"/>
 
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Tombol"
-        android:onClick="@{myviewmodel::increaseCounter}"
-        style="@style/Widget.MyApp.Button.Primary"
-        android:id="@+id/btn"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_weight="1"
+        android:layout_height="0dp">
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:layout_width="wrap_content"
+            android:layout_gravity="end"
+            android:id="@+id/floatingActionButton"
+            android:layout_height="wrap_content"
+            android:onClick="@{clickHandler::onFABClicked}"
+            android:contentDescription="@string/add" />
+    </LinearLayout>
 
 </LinearLayout>
 

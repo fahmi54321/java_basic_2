@@ -1,21 +1,36 @@
 package com.example.java;
 
-import android.view.View;
+import android.app.Application;
 
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
 
-public class MyViewModel extends ViewModel {
+import com.example.java.model.Contacts;
 
-    private MutableLiveData<Integer> counter = new MutableLiveData();
+import java.util.List;
 
-    public MutableLiveData<Integer> getCounter() {
-        return counter;
+public class MyViewModel extends AndroidViewModel {
+
+    private Repository repository;
+
+    private LiveData<List<Contacts>> allContacts;
+
+    public MyViewModel(@NonNull Application application) {
+        super(application);
+        this.repository = new Repository(application);
     }
 
-    public void increaseCounter(View view){
-        int currentValue = counter.getValue() != null ? counter.getValue() : 0;
+    public LiveData<List<Contacts>> getAllContacts(){
+        allContacts = repository.getAllContacts();
+        return allContacts;
+    }
 
-        counter.setValue(currentValue + 1);
+    public void addNewContact(Contacts contact){
+        repository.addContact(contact);
+    }
+
+    public void deleteContact(Contacts contact){
+        repository.deleteContact(contact);
     }
 }
