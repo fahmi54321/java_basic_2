@@ -53,4 +53,10 @@ dependencies {
     annotationProcessor(libs.room.compiler)
 
     implementation(libs.retrofit)
+    implementation (libs.gson)
+
+    implementation(libs.swiperefreshlayout)
+
+    implementation (libs.glide)
+    annotationProcessor (libs.compiler)
 }

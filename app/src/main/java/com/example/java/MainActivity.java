@@ -3,87 +3,73 @@ package com.example.java;
 
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.java.databinding.ActivityMainBinding;
-import com.example.java.model.Contacts;
+import com.example.java.model.Movie;
+import com.example.java.view.MovieAdapter;
+import com.example.java.viewmodel.MainActivityViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    // Data Source
-    private ContactDatabase contactDatabase;
-    private ArrayList<Contacts> contactsArrayList = new ArrayList<>();
-
-    // Adapter
-    private MyAdapter adapter;
-
-    // Binding
-    private ActivityMainBinding activityMainBinding;
-    private MainActivityClickHandlers handlers;
-
+    private ArrayList<Movie> movies;
+    private RecyclerView recyclerView;
+    private MovieAdapter movieAdapter;
+    private SwipeRefreshLayout swipeRefreshLayout;
+    private ActivityMainBinding binding;
+    private MainActivityViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        activityMainBinding = DataBindingUtil.setContentView(this,R.layout.activity_main);
-        handlers = new MainActivityClickHandlers(this);
-        activityMainBinding.setClickHandler(handlers);
+        binding = DataBindingUtil.setContentView(this,R.layout.activity_main);
 
-        // RecyclerView
-        RecyclerView recyclerView = activityMainBinding.recyclerview;
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setHasFixedSize(true);
+        viewModel = new ViewModelProvider(this).get(MainActivityViewModel.class);
 
-        // Database
-        contactDatabase = ContactDatabase.getInstance(this);
+        getPopularMovies();
 
-        // View Model
-        MyViewModel viewModel = new ViewModelProvider(this).get(MyViewModel.class);
+    }
 
-        // Loading The Data from ROOM DB
-        viewModel.getAllContacts().observe(this, new Observer<List<Contacts>>() {
+    private void getPopularMovies(){
+        viewModel.getAllMovies().observe(this, new Observer<List<Movie>>() {
             @Override
-            public void onChanged(List<Contacts> contacts) {
-                contactsArrayList.clear();
-                for(Contacts c: contacts){
-                    Log.v("TAGY",c.getName());
-                    contactsArrayList.add(c);
-                }
-                adapter.notifyDataSetChanged();
+            public void onChanged(List<Movie> list) {
+                movies = (ArrayList<Movie>) list;
+                displayMoviesInReceyclerView();
             }
         });
+    }
 
-        // Adapter
-        adapter = new MyAdapter(contactsArrayList);
+    private void displayMoviesInReceyclerView(){
+        recyclerView = binding.recyclerview;
+        movieAdapter = new MovieAdapter(this,movies);
+        recyclerView.setItemAnimator(new DefaultItemAnimator());
+        recyclerView.setAdapter(movieAdapter);
+        recyclerView.setLayoutManager(new GridLayoutManager(this,2));
+        recyclerView.setHasFixedSize(true);
+        movieAdapter.notifyDataSetChanged();
 
-        recyclerView.setAdapter(adapter);
-
-        // swipe to delete
-        new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+        swipeRefreshLayout = binding.swipeRefreshLayout;
+        swipeRefreshLayout.setColorSchemeResources(R.color.black);
+        swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
-                return false;
+            public void onRefresh() {
+                getPopularMovies();
             }
-
-            @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                // if you swipe the item to the left
-                Contacts c = contactsArrayList.get(viewHolder.getBindingAdapterPosition());
-                viewModel.deleteContact(c);
-            }
-        }).attachToRecyclerView(recyclerView);
-
+        });
     }
 }

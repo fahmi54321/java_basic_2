@@ -4,41 +4,21 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     
-    <data>
-        <variable
-            name="clickHandler"
-            type="com.example.java.MainActivityClickHandlers" />
-    </data>
+<!--    <data>-->
+<!--        <variable-->
+<!--            name="clickHandler"-->
+<!--            type="com.example.java.MainActivityClickHandlers" />-->
+<!--    </data>-->
 
-<LinearLayout
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="10dp"
-    android:weightSum="3"
-    tools:context=".MainActivity">
 
-    <androidx.recyclerview.widget.RecyclerView
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:layout_width="match_parent"
-        android:id="@+id/recyclerview"
-        android:layout_height="0dp"
-        android:layout_weight="2"/>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:orientation="vertical"
-        android:layout_weight="1"
-        android:layout_height="0dp">
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:layout_width="wrap_content"
-            android:layout_gravity="end"
-            android:id="@+id/floatingActionButton"
-            android:layout_height="wrap_content"
-            android:onClick="@{clickHandler::onFABClicked}"
-            android:contentDescription="@string/add" />
-    </LinearLayout>
-
-</LinearLayout>
+        android:id="@+id/swipeRefreshLayout"
+        android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:id="@+id/recyclerview"
+            android:layout_height="wrap_content"/>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </layout>
