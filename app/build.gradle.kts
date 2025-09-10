@@ -1,16 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.hilt.android)
 }
 
 android {
     namespace = "com.example.java"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.java"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -46,25 +45,5 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 
-    implementation(libs.viewpager2)
-
-    // ViewModel
-    implementation(libs.lifecycle.viewmodel)
-    implementation(libs.room.runtime)
-    annotationProcessor(libs.room.compiler)
-
-    implementation(libs.retrofit)
-    implementation(libs.adapter.rxjava3)
-    implementation (libs.gson)
-
-    implementation(libs.swiperefreshlayout)
-
-    implementation (libs.glide)
-    annotationProcessor (libs.compiler)
-
-    implementation(libs.paging.runtime)
-    implementation(libs.paging.rxjava3)
-
-    implementation (libs.hilt.android)
-    annotationProcessor (libs.hilt.compiler)
+    implementation(libs.work.runtime)
 }

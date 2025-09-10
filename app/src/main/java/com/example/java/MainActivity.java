@@ -2,35 +2,23 @@ package com.example.java;
 
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.lifecycle.Observer;
+import androidx.work.Constraints;
+import androidx.work.Data;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkInfo;
+import androidx.work.WorkManager;
+import androidx.work.WorkRequest;
 
-import com.bumptech.glide.RequestManager;
-import com.example.java.Adapter.MoviesAdapter;
-import com.example.java.Adapter.MoviesLoadStateAdapter;
 import com.example.java.databinding.ActivityMainBinding;
-import com.example.java.utils.GridSpace;
-import com.example.java.utils.MovieComparator;
-import com.example.java.viewmodel.MovieViewModel;
 
-import javax.inject.Inject;
-
-import dagger.hilt.android.AndroidEntryPoint;
-import io.reactivex.rxjava3.disposables.CompositeDisposable;
-import io.reactivex.rxjava3.disposables.Disposable;
-
-@AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
 
-    private MoviesAdapter moviesAdapter;
     private ActivityMainBinding binding;
-    private MovieViewModel viewModel;
-
-    private final CompositeDisposable compositeDisposable = new CompositeDisposable();
-
-    @Inject
-    RequestManager requestManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,52 +26,49 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(MovieViewModel.class);
+        // Data
+        Data data = new Data.Builder()
+                .putInt("max_limit", 500).build();
 
-        moviesAdapter = new MoviesAdapter(new MovieComparator(), requestManager);
+        // Constraints
+        Constraints constraints = new Constraints
+                .Builder()
+                .setRequiresCharging(true)
+                .build();
 
-        viewModel = new ViewModelProvider(this).get(MovieViewModel.class);
+        // Making use of worker:
+        WorkRequest workRequest = new OneTimeWorkRequest
+                .Builder(MyWorker.class)
+//                .setConstraints(constraints)
+                .setInputData(data)
+                .build();
 
-        // init recycler view and adapter
-        initRecyclerViewAndAdapter();
-
-
-        // subscribe to paging data
-        Disposable disposable = viewModel.moviePagingDataFlowable
-                .subscribe(moviePagingData -> {
-                    moviesAdapter.submitData(getLifecycle(), moviePagingData);
-                });
-
-        compositeDisposable.add(disposable);
-
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        compositeDisposable.clear();
-    }
-
-
-    private void initRecyclerViewAndAdapter(){
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 2);
-        binding.recyclerview.setLayoutManager(gridLayoutManager);
-
-        binding.recyclerview.addItemDecoration(new GridSpace(2,20,true));
-
-        binding.recyclerview.setAdapter(
-                moviesAdapter.withLoadStateFooter(
-                        new MoviesLoadStateAdapter(view -> {
-                            moviesAdapter.retry();
-                        })
-                )
-        );
-
-        gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+        // Enqueue the request with WorkManager
+        binding.btn.setOnClickListener(new View.OnClickListener() {
             @Override
-            public int getSpanSize(int position) {
-                return moviesAdapter.getItemViewType(position) == MoviesAdapter.loadingItem? 1: 2;
+            public void onClick(View v) {
+                WorkManager.getInstance(
+                        getApplicationContext()
+                ).enqueue(workRequest);
             }
         });
+
+        // Monitoring the status of work manager
+        WorkManager.getInstance(getApplicationContext())
+                .getWorkInfoByIdLiveData(workRequest.getId())
+                .observe(this, new Observer<WorkInfo>() {
+                    @Override
+                    public void onChanged(WorkInfo workInfo) {
+                        if(workInfo != null){
+                            Toast.makeText(MainActivity.this, "Status: "+workInfo.getState().name(), Toast.LENGTH_SHORT).show();
+
+                            if(workInfo.getState().isFinished()){
+                                Data data1 = workInfo.getOutputData();
+                                Toast.makeText(MainActivity.this, data1.getString("msg"), Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                });
+
     }
 }
