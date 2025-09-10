@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt.android)
 }
 
 android {
@@ -53,10 +54,17 @@ dependencies {
     annotationProcessor(libs.room.compiler)
 
     implementation(libs.retrofit)
+    implementation(libs.adapter.rxjava3)
     implementation (libs.gson)
 
     implementation(libs.swiperefreshlayout)
 
     implementation (libs.glide)
     annotationProcessor (libs.compiler)
+
+    implementation(libs.paging.runtime)
+    implementation(libs.paging.rxjava3)
+
+    implementation (libs.hilt.android)
+    annotationProcessor (libs.hilt.compiler)
 }

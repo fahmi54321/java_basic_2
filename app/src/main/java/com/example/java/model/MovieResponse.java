@@ -5,10 +5,8 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-import kotlinx.serialization.Serializable;
 
-
-public class Result {
+public class MovieResponse {
     @SerializedName("page")
     @Expose
     private Integer page;
@@ -54,7 +52,7 @@ public class Result {
         this.results = results;
     }
 
-    public Result() {
+    public MovieResponse() {
     }
 
     /**

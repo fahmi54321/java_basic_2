@@ -2,73 +2,87 @@ package com.example.java;
 
 
 import android.os.Bundle;
-import android.util.Log;
-
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.databinding.DataBindingUtil;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.bumptech.glide.RequestManager;
+import com.example.java.Adapter.MoviesAdapter;
+import com.example.java.Adapter.MoviesLoadStateAdapter;
 import com.example.java.databinding.ActivityMainBinding;
-import com.example.java.model.Movie;
-import com.example.java.view.MovieAdapter;
-import com.example.java.viewmodel.MainActivityViewModel;
+import com.example.java.utils.GridSpace;
+import com.example.java.utils.MovieComparator;
+import com.example.java.viewmodel.MovieViewModel;
 
-import java.util.ArrayList;
-import java.util.List;
+import javax.inject.Inject;
 
+import dagger.hilt.android.AndroidEntryPoint;
+import io.reactivex.rxjava3.disposables.CompositeDisposable;
+import io.reactivex.rxjava3.disposables.Disposable;
+
+@AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
 
-    private ArrayList<Movie> movies;
-    private RecyclerView recyclerView;
-    private MovieAdapter movieAdapter;
-    private SwipeRefreshLayout swipeRefreshLayout;
+    private MoviesAdapter moviesAdapter;
     private ActivityMainBinding binding;
-    private MainActivityViewModel viewModel;
+    private MovieViewModel viewModel;
+
+    private final CompositeDisposable compositeDisposable = new CompositeDisposable();
+
+    @Inject
+    RequestManager requestManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        binding = DataBindingUtil.setContentView(this,R.layout.activity_main);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(MainActivityViewModel.class);
+        viewModel = new ViewModelProvider(this).get(MovieViewModel.class);
 
-        getPopularMovies();
+        moviesAdapter = new MoviesAdapter(new MovieComparator(), requestManager);
+
+        viewModel = new ViewModelProvider(this).get(MovieViewModel.class);
+
+        // init recycler view and adapter
+        initRecyclerViewAndAdapter();
+
+
+        // subscribe to paging data
+        Disposable disposable = viewModel.moviePagingDataFlowable
+                .subscribe(moviePagingData -> {
+                    moviesAdapter.submitData(getLifecycle(), moviePagingData);
+                });
+
+        compositeDisposable.add(disposable);
 
     }
 
-    private void getPopularMovies(){
-        viewModel.getAllMovies().observe(this, new Observer<List<Movie>>() {
-            @Override
-            public void onChanged(List<Movie> list) {
-                movies = (ArrayList<Movie>) list;
-                displayMoviesInReceyclerView();
-            }
-        });
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        compositeDisposable.clear();
     }
 
-    private void displayMoviesInReceyclerView(){
-        recyclerView = binding.recyclerview;
-        movieAdapter = new MovieAdapter(this,movies);
-        recyclerView.setItemAnimator(new DefaultItemAnimator());
-        recyclerView.setAdapter(movieAdapter);
-        recyclerView.setLayoutManager(new GridLayoutManager(this,2));
-        recyclerView.setHasFixedSize(true);
-        movieAdapter.notifyDataSetChanged();
 
-        swipeRefreshLayout = binding.swipeRefreshLayout;
-        swipeRefreshLayout.setColorSchemeResources(R.color.black);
-        swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+    private void initRecyclerViewAndAdapter(){
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 2);
+        binding.recyclerview.setLayoutManager(gridLayoutManager);
+
+        binding.recyclerview.addItemDecoration(new GridSpace(2,20,true));
+
+        binding.recyclerview.setAdapter(
+                moviesAdapter.withLoadStateFooter(
+                        new MoviesLoadStateAdapter(view -> {
+                            moviesAdapter.retry();
+                        })
+                )
+        );
+
+        gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
-            public void onRefresh() {
-                getPopularMovies();
+            public int getSpanSize(int position) {
+                return moviesAdapter.getItemViewType(position) == MoviesAdapter.loadingItem? 1: 2;
             }
         });
     }

@@ -2,6 +2,7 @@ package com.example.java.model;
 
 import android.widget.ImageView;
 
+import androidx.annotation.Nullable;
 import androidx.databinding.BaseObservable;
 import androidx.databinding.Bindable;
 import androidx.databinding.BindingAdapter;
@@ -12,6 +13,10 @@ import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
 public class Movie extends BaseObservable {
+
+    @SerializedName("id")
+    @Expose
+    private Integer id;
     @SerializedName("original_title")
     @Expose
     private String originalTitle;
@@ -33,6 +38,14 @@ public class Movie extends BaseObservable {
         Glide.with(imageView.getContext())
                 .load(imagePath)
                 .into(imageView);
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getOriginalTitle() {
@@ -71,4 +84,30 @@ public class Movie extends BaseObservable {
 
     public Movie() {
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        return obj != null && getClass() == obj.getClass();
+    }
+
+    /**
+     Itu adalah override method equals() dari class Object di Java.
+     equals() dipakai untuk membandingkan apakah dua objek dianggap sama (equal).
+
+     Artinya:
+
+     - Objek hanya akan dianggap equal dengan dirinya sendiri (obj == this).
+     - Kalau dibandingkan dengan objek lain (walaupun punya isi yang sama), hasilnya selalu false.
+
+     Contoh:
+
+     MyClass a = new MyClass();
+     MyClass b = new MyClass();
+
+     System.out.println(a.equals(a)); // true (karena obj == this)
+     System.out.println(a.equals(b)); // false (walaupun isinya bisa saja sama)
+     System.out.println(a.equals(null)); // false
+
+     */
 }
